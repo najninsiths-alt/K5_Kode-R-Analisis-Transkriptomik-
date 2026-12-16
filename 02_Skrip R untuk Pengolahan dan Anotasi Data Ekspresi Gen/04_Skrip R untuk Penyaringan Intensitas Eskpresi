@@ -1,0 +1,37 @@
+
+# ==========================================
+# LAMPIRAN 2
+# FILTER INTENSITAS EKSPRESI
+# ==========================================
+
+# Menentukan ambang ekspresi
+threshold <- 6.663423
+
+# Menentukan jumlah minimal sampel
+min_samples <- 23
+
+# Menghitung jumlah sampel dengan ekspresi
+# >= threshold pada setiap probe
+jumlah_di_atas <- rowSums(
+  expr_67_awal >= threshold,
+  na.rm = TRUE
+)
+
+# Memilih probe yang memenuhi kriteria
+expr_filtered <- expr_67_awal[
+  jumlah_di_atas >= min_samples,
+  ,
+  drop = FALSE
+]
+
+# Memeriksa hasil penyaringan
+dim(expr_filtered)
+
+# Memeriksa jumlah probe yang dipertahankan
+nrow(expr_filtered)
+
+# Memeriksa jumlah probe yang dihilangkan
+nrow(expr_67_awal) - nrow(expr_filtered)
+
+# Memeriksa kembali ambang yang digunakan
+threshold
