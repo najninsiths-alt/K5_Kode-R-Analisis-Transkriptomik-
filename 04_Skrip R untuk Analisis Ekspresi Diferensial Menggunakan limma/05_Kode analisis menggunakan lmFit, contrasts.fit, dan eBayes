@@ -1,0 +1,24 @@
+
+# ==========================================
+# 5. ANALISIS EKSPRESI DIFERENSIAL
+# ==========================================
+
+# Pemodelan linear dengan korelasi antar-subjek
+fit <- lmFit(
+  expr_limma,
+  design,
+  block = metadata_limma$subject,
+  correlation = corfit$consensus
+)
+
+# Menerapkan kontras
+fit2 <- contrasts.fit(
+  fit,
+  contrast_matrix
+)
+
+# Empirical Bayes moderation
+fit2 <- eBayes(fit2)
+
+# Melihat ringkasan hasil
+summary(decideTests(fit2))
