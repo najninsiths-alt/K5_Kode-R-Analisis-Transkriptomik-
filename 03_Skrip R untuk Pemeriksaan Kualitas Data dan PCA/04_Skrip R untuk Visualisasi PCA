@@ -1,0 +1,73 @@
+
+# ==========================================
+# 4. VISUALISASI PCA
+# ==========================================
+
+# Mengambil skor PC1 dan PC2
+pca_data <- data.frame(
+  PC1 = pca_result$x[, 1],
+  PC2 = pca_result$x[, 2],
+  Kelompok = tabel_67_sampel$Kelompok
+)
+
+# Membuat plot PCA
+plot(
+  pca_data$PC1,
+  pca_data$PC2,
+  col = ifelse(
+    pca_data$Kelompok == "Control",
+    "blue",
+    "red"
+  ),
+  pch = 19,
+  xlab = paste0(
+    "PC1 (",
+    round(persen_PC1, 2),
+    "%)"
+  ),
+  ylab = paste0(
+    "PC2 (",
+    round(persen_PC2, 2),
+    "%)"
+  ),
+  main = "PCA Sampel Control dan Sleep Deprived"
+)
+
+# Menambahkan legenda
+legend(
+  "topright",
+  legend = c("Control", "Sleep Deprived"),
+  col = c("blue", "red"),
+  pch = 19
+)
+
+# Menyimpan visualisasi
+png(
+  "PCA_Control_Sleep_Deprived.png",
+  width = 1200,
+  height = 900,
+  res = 150
+)
+
+plot(
+  pca_data$PC1,
+  pca_data$PC2,
+  col = ifelse(
+    pca_data$Kelompok == "Control",
+    "blue",
+    "red"
+  ),
+  pch = 19,
+  xlab = paste0("PC1 (", round(persen_PC1, 2), "%)"),
+  ylab = paste0("PC2 (", round(persen_PC2, 2), "%)"),
+  main = "PCA Sampel Control dan Sleep Deprived"
+)
+
+legend(
+  "topright",
+  legend = c("Control", "Sleep Deprived"),
+  col = c("blue", "red"),
+  pch = 19
+)
+
+dev.off()
