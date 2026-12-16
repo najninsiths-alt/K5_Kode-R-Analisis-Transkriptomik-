@@ -1,0 +1,104 @@
+# Memastikan paket ggplot2 tersedia
+if (!requireNamespace("ggplot2", quietly = TRUE)) {
+  install.packages("ggplot2")
+}
+
+library(ggplot2)
+
+# Membuat data volcano plot dari hasil limma
+volcano_data <- data.frame(
+  Nama_Gen = rownames(hasil_limma),
+  logFC = hasil_limma$logFC,
+  adj.P.Val = hasil_limma$adj.P.Val
+)
+
+# Memeriksa data
+head(volcano_data)
+dim(volcano_data)
+
+# Menentukan kategori berdasarkan kriteria DEG
+volcano_data$Kategori <- "Tidak Signifikan"
+
+volcano_data$Kategori[
+  volcano_data$adj.P.Val < 0.05 &
+  volcano_data$logFC > 1
+] <- "Upregulated"
+
+volcano_data$Kategori[
+  volcano_data$adj.P.Val < 0.05 &
+  volcano_data$logFC < -1
+] <- "Downregulated"
+
+# Menghindari nilai Inf jika adjusted p-value = 0
+volcano_data$adj.P.Val_plot <- pmax(
+  volcano_data$adj.P.Val,
+  .Machine$double.xmin
+)
+
+# Menghitung nilai -log10 adjusted p-value
+volcano_data$neg_log10_adjP <- -log10(
+  volcano_data$adj.P.Val_plot
+)
+
+volcano_plot <- ggplot(
+  volcano_data,
+  aes(
+    x = logFC,
+    y = neg_log10_adjP,
+    color = Kategori
+  )
+) +
+
+  geom_point(
+    alpha = 0.7,
+    size = 1.8
+  ) +
+
+  # Garis batas logFC
+  geom_vline(
+    xintercept = c(-1, 1),
+    linetype = "dashed",
+    color = "black"
+  ) +
+
+  # Garis batas adjusted p-value
+  geom_hline(
+    yintercept = -log10(0.05),
+    linetype = "dashed",
+    color = "black"
+  ) +
+
+  # Pewarnaan kategori gen
+  scale_color_manual(
+    values = c(
+      "Upregulated" = "red",
+      "Downregulated" = "blue",
+      "Tidak Signifikan" = "grey70"
+    )
+  ) +
+
+  labs(
+    title = "Volcano Plot Analisis Ekspresi Diferensial",
+    subtitle = "Sleep Deprived vs Control",
+    x = expression(log[2]~Fold~Change),
+    y = expression(-log[10]~Adjusted~P-value),
+    color = "Kategori Gen"
+  ) +
+
+  theme_classic() +
+
+  theme(
+    plot.title = element_text(
+      hjust = 0.5,
+      face = "bold"
+    ),
+    plot.subtitle = element_text(
+      hjust = 0.5
+    )
+  )
+
+# Menampilkan volcano plot
+print(volcano_plot)
+
+# Menghitung jumlah setiap kategori
+table(volcano_data$Kategori)
