@@ -1,0 +1,77 @@
+# Instalasi paket jika belum tersedia
+if (!requireNamespace("BiocManager", quietly = TRUE)) {
+  install.packages("BiocManager")
+}
+
+if (!requireNamespace("STRINGdb", quietly = TRUE)) {
+  BiocManager::install("STRINGdb")
+}
+
+# Memanggil paket
+library(STRINGdb)
+
+# Daftar enam gen target inflammasom NLRP3
+gen_target <- data.frame(
+  gene = c(
+    "NLRP3",
+    "PYCARD",
+    "CASP1",
+    "IL1B",
+    "IL18",
+    "GSDMD"
+  )
+)
+
+# Melihat daftar gen
+print(gen_target)
+
+# Membuat objek STRINGdb
+string_db <- STRINGdb$new(
+  version = "12.0",
+  species = 9606,
+  score_threshold = 400,
+  input_directory = ""
+)
+
+# Memetakan simbol gen ke STRING ID
+gen_mapped <- string_db$map(
+  gen_target,
+  "gene",
+  removeUnmappedRows = TRUE
+)
+
+# Melihat hasil pemetaan
+print(gen_mapped)
+
+# Mengambil jaringan berdasarkan gen yang berhasil dipetakan
+interaksi <- string_db$get_interactions(
+  gen_mapped$STRING_id
+)
+
+# Melihat hasil jaringan
+head(interaksi)
+
+# Menyimpan hasil interaksi
+write.csv(
+  interaksi,
+  "Lampiran_8_Hasil_Interaksi_STRING.csv",
+  row.names = FALSE
+)
+
+# Mengambil informasi protein
+informasi_protein <- string_db$get_proteins(
+  gen_mapped$STRING_id
+)
+
+# Menyimpan informasi protein
+write.csv(
+  informasi_protein,
+  "Lampiran_8_Informasi_Protein_STRING.csv",
+  row.names = FALSE
+)
+
+write.csv(
+  gen_mapped,
+  "Lampiran_8_Daftar_Gen_Terpetakan_STRING.csv",
+  row.names = FALSE
+)
