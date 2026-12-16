@@ -1,0 +1,41 @@
+
+# ==========================================
+# 1. VISUALISASI BOXPLOT
+# ==========================================
+
+# Memastikan matriks ekspresi tersedia
+dim(expr_67_awal)
+
+# Mengubah matriks menjadi data frame
+boxplot_data <- as.data.frame(expr_67_awal)
+
+# Membuat boxplot distribusi ekspresi setiap sampel
+boxplot(
+  boxplot_data,
+  main = "Distribusi Intensitas Ekspresi Gen pada 67 Sampel",
+  xlab = "Sampel",
+  ylab = "Intensitas Ekspresi",
+  las = 2,
+  outline = FALSE,
+  cex.axis = 0.5
+)
+
+# Menyimpan gambar
+png(
+  "Boxplot_67_Sampel.png",
+  width = 1600,
+  height = 900,
+  res = 150
+)
+
+boxplot(
+  boxplot_data,
+  main = "Distribusi Intensitas Ekspresi Gen pada 67 Sampel",
+  xlab = "Sampel",
+  ylab = "Intensitas Ekspresi",
+  las = 2,
+  outline = FALSE,
+  cex.axis = 0.5
+)
+
+dev.off()
