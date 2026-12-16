@@ -1,0 +1,23 @@
+
+# ==========================================
+# LAMPIRAN 2
+# MEMBACA DAN MENGOLAH ANOTASI PROBE
+# ==========================================
+
+# Membaca file anotasi
+anotasi <- read.csv(
+  "Anotasi_Gen.csv",
+  stringsAsFactors = FALSE,
+  check.names = FALSE
+)
+
+# Memeriksa struktur anotasi
+dim(anotasi)
+names(anotasi)
+head(anotasi)
+
+# Memeriksa jumlah probe unik
+length(unique(anotasi$PROBEID))
+
+# Memeriksa data kosong
+colSums(is.na(anotasi))
