@@ -1,0 +1,15 @@
+
+# ==========================================
+# 3. DUPLICATE CORRELATION
+# ==========================================
+
+# Menghitung korelasi antar-pengukuran
+# dari subjek yang sama
+corfit <- duplicateCorrelation(
+  expr_limma,
+  design,
+  block = metadata_limma$subject
+)
+
+# Melihat nilai consensus correlation
+corfit$consensus
