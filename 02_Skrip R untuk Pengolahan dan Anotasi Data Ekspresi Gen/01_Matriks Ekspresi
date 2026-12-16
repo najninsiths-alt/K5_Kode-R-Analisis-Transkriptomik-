@@ -1,0 +1,35 @@
+# ==========================================
+# LAMPIRAN 2
+# MEMBACA MATRIKS EKSPRESI GSE98564
+# ==========================================
+
+# Memuat package
+library(GEOquery)
+library(Biobase)
+
+# Mengambil dataset GEO
+gse <- getGEO(
+  "GSE98564",
+  GSEMatrix = TRUE
+)
+
+# Mengambil ExpressionSet
+eset <- gse[[1]]
+
+# Mengambil matriks ekspresi
+expr_199 <- Biobase::exprs(eset)
+
+# Mengubah menjadi matriks numerik
+expr_199 <- as.matrix(expr_199)
+storage.mode(expr_199) <- "numeric"
+
+# Memeriksa dimensi matriks
+dim(expr_199)
+
+# Memeriksa nama sampel
+head(colnames(expr_199))
+
+# Memeriksa nama probe
+head(rownames(expr_199))
+
+
