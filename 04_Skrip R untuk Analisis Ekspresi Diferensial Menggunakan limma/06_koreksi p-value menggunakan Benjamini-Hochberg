@@ -1,0 +1,19 @@
+
+# ==========================================
+# 6. KOREKSI P-VALUE BENJAMINI-HOCHBERG
+# ==========================================
+
+# Mengambil seluruh hasil analisis
+hasil_limma <- topTable(
+  fit2,
+  coef = 1,
+  number = Inf,
+  adjust.method = "BH",
+  sort.by = "P"
+)
+
+# Memeriksa hasil
+head(hasil_limma)
+
+# Memeriksa kolom adjusted p-value
+head(hasil_limma$adj.P.Val)
