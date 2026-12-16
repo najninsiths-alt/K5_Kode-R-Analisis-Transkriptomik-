@@ -1,0 +1,42 @@
+
+# ==========================================
+# 7. PENENTUAN KRITERIA DEG
+# ==========================================
+
+# Kriteria DEG:
+# Adjusted p-value < 0.05
+# Absolute log fold change > 1
+
+hasil_DEG <- hasil_limma[
+  hasil_limma$adj.P.Val < 0.05 &
+    abs(hasil_limma$logFC) > 1,
+]
+
+# Memisahkan gen dengan ekspresi meningkat
+DEG_up <- hasil_DEG[
+  hasil_DEG$logFC > 1,
+]
+
+# Memisahkan gen dengan ekspresi menurun
+DEG_down <- hasil_DEG[
+  hasil_DEG$logFC < -1,
+]
+
+# Menampilkan jumlah DEG
+cat("Jumlah seluruh gen:", nrow(hasil_limma), "\n")
+cat("Jumlah DEG:", nrow(hasil_DEG), "\n")
+cat("Jumlah DEG upregulated:", nrow(DEG_up), "\n")
+cat("Jumlah DEG downregulated:", nrow(DEG_down), "\n")
+
+# Menyimpan hasil analisis
+write.csv(
+  hasil_limma,
+  "Hasil_Analisis_DEG_Lengkap.csv",
+  row.names = TRUE
+)
+
+write.csv(
+  hasil_DEG,
+  "Daftar_DEG_Signifikan.csv",
+  row.names = TRUE
+)
