@@ -1,0 +1,19 @@
+# Menentukan tiga gen target yang tersedia
+gen_target_heatmap <- c(
+  "PYCARD",
+  "CASP1",
+  "IL1B"
+)
+
+# Memeriksa ketersediaan gen pada matriks ekspresi
+gen_tersedia <- intersect(
+  gen_target_heatmap,
+  rownames(expr_gene)
+)
+
+# Memilih ekspresi tiga gen target
+expr_heatmap <- expr_gene[gen_tersedia, , drop = FALSE]
+
+# Memeriksa matriks
+dim(expr_heatmap)
+rownames(expr_heatmap)
