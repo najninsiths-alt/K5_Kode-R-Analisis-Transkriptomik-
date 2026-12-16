@@ -1,0 +1,26 @@
+
+# ==========================================
+# LAMPIRAN 2
+# PEMETAAN PROBE KE SIMBOL GEN
+# ==========================================
+
+# Memilih kolom probe dan simbol gen
+anotasi_pemetaan <- anotasi[
+  ,
+  c("PROBEID", "GENE_SYMBOL")
+]
+
+# Menghapus baris tanpa identitas probe
+anotasi_pemetaan <- anotasi_pemetaan[
+  !is.na(anotasi_pemetaan$PROBEID),
+]
+
+# Menghapus simbol gen kosong
+anotasi_pemetaan <- anotasi_pemetaan[
+  !is.na(anotasi_pemetaan$GENE_SYMBOL) &
+    anotasi_pemetaan$GENE_SYMBOL != "",
+]
+
+# Memeriksa jumlah probe dan simbol gen
+length(unique(anotasi_pemetaan$PROBEID))
+length(unique(anotasi_pemetaan$GENE_SYMBOL))
