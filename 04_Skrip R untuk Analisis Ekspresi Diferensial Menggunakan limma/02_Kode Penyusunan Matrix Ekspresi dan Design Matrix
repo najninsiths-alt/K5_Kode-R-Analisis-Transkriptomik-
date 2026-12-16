@@ -1,0 +1,38 @@
+
+# ==========================================
+# 2. PENYUSUNAN MATRIKS DAN DESIGN MATRIX
+# ==========================================
+
+# Mengubah matriks ekspresi menjadi matriks numerik
+expr_limma <- as.matrix(expr_gene)
+storage.mode(expr_limma) <- "numeric"
+
+# Menyesuaikan urutan metadata dengan matriks ekspresi
+metadata_limma <- metadata_limma[
+  match(
+    colnames(expr_limma),
+    metadata_limma$sample_id
+  ),
+]
+
+# Memastikan urutan sampel sesuai
+stopifnot(
+  identical(
+    colnames(expr_limma),
+    metadata_limma$sample_id
+  )
+)
+
+# Membuat design matrix tanpa intercept
+design <- model.matrix(
+  ~ 0 + group + timepoint,
+  data = metadata_limma
+)
+
+# Memperbaiki nama kolom design matrix
+colnames(design) <- make.names(colnames(design))
+
+# Memeriksa design matrix
+dim(design)
+colnames(design)
+head(design)
