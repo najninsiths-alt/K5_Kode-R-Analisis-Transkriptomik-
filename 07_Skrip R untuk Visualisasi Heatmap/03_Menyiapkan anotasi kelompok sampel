@@ -1,0 +1,27 @@
+# Menyesuaikan urutan metadata dengan kolom matriks ekspresi
+metadata_heatmap <- metadata_selected[
+  match(
+    colnames(expr_zscore),
+    metadata_selected$sample_id
+  ),
+]
+
+# Memastikan urutan sampel sesuai
+stopifnot(
+  identical(
+    colnames(expr_zscore),
+    metadata_heatmap$sample_id
+  )
+)
+
+# Membuat anotasi kelompok
+annotation_col <- data.frame(
+  Kelompok = metadata_heatmap$group
+)
+
+# Menggunakan GEO accession sebagai nama baris
+rownames(annotation_col) <- metadata_heatmap$sample_id
+
+# Memeriksa anotasi
+head(annotation_col)
+table(annotation_col$Kelompok)
