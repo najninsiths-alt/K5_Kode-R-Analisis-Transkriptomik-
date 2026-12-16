@@ -1,0 +1,24 @@
+
+# ==========================================
+# 2. ANALISIS PRINCIPAL COMPONENT ANALYSIS
+# ==========================================
+
+# Mengambil matriks ekspresi tanpa kolom Gene
+expr_pca <- matriks_6797[, -1]
+
+# Mengubah menjadi matriks numerik
+expr_pca <- as.matrix(expr_pca)
+storage.mode(expr_pca) <- "numeric"
+
+# Memastikan dimensi matriks
+dim(expr_pca)
+
+# PCA: baris menjadi sampel, kolom menjadi gen
+pca_result <- prcomp(
+  t(expr_pca),
+  center = TRUE,
+  scale. = TRUE
+)
+
+# Melihat ringkasan hasil PCA
+summary(pca_result)
