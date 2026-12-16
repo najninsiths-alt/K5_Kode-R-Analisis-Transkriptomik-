@@ -1,0 +1,14 @@
+
+# ==========================================
+# 4. PENENTUAN KONTRAS
+# ==========================================
+
+# Menentukan perbandingan Sleep Deprived
+# terhadap Control
+contrast_matrix <- makeContrasts(
+  Sleep.Deprived - Control,
+  levels = design
+)
+
+# Memeriksa matriks kontras
+contrast_matrix
