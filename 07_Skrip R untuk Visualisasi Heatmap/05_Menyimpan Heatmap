@@ -1,0 +1,21 @@
+# Menyimpan heatmap dalam format PNG
+png(
+  "Lampiran_9_Heatmap_Gen_Target.png",
+  width = 1800,
+  height = 1000,
+  res = 200
+)
+
+pheatmap(
+  expr_zscore,
+  annotation_col = annotation_col,
+  cluster_rows = TRUE,
+  cluster_cols = TRUE,
+  scale = "none",
+  show_colnames = FALSE,
+  show_rownames = TRUE,
+  fontsize_row = 10,
+  main = "Heatmap Ekspresi Gen Target Inflammasom NLRP3"
+)
+
+dev.off()
