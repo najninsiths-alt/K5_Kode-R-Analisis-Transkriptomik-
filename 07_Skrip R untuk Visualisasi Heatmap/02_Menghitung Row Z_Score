@@ -1,0 +1,10 @@
+# Menghitung Z-score berdasarkan setiap gen (baris)
+expr_zscore <- t(
+  scale(t(expr_heatmap))
+)
+
+# Memeriksa hasil Z-score
+head(expr_zscore)
+
+# Memeriksa dimensi
+dim(expr_zscore)
