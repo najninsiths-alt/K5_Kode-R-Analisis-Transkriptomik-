@@ -1,0 +1,110 @@
+# Enam gen target inflammasom NLRP3
+gen_target <- c(
+  "NLRP3",
+  "PYCARD",
+  "CASP1",
+  "IL1B",
+  "IL18",
+  "GSDMD"
+)
+
+# Melihat daftar gen target
+print(gen_target)\
+
+# Memeriksa gen yang tersedia
+gen_tersedia <- intersect(
+  gen_target,
+  rownames(expr_gene)
+)
+
+# Memeriksa gen yang tidak tersedia
+gen_tidak_tersedia <- setdiff(
+  gen_target,
+  rownames(expr_gene)
+)
+
+# Menampilkan hasil
+cat("Gen tersedia:\n")
+print(gen_tersedia)
+
+cat("Gen tidak tersedia:\n")
+print(gen_tidak_tersedia)
+
+# Jumlah gen tersedia dan tidak tersedia
+length(gen_tersedia)
+length(gen_tidak_tersedia)
+
+# Mengambil ekspresi gen target yang tersedia
+ekspresi_target <- expr_gene[
+  gen_tersedia,
+  ,
+  drop = FALSE
+]
+
+# Memeriksa dimensi
+dim(ekspresi_target)
+
+# Melihat sebagian nilai ekspresi
+head(ekspresi_target)
+
+# Memastikan nama gen tersedia pada hasil limma
+hasil_limma_target <- hasil_limma[
+  rownames(hasil_limma) %in% gen_target,
+  ,
+  drop = FALSE
+]
+
+# Menampilkan hasil limma gen target
+hasil_limma_target
+
+# Membuat tabel awal
+tabel_target <- data.frame(
+  Nama_Gen = gen_target,
+  Ketersediaan = ifelse(
+    gen_target %in% rownames(expr_gene),
+    "Tersedia",
+    "Tidak tersedia"
+  ),
+  logFC = NA_real_,
+  AveExpr = NA_real_,
+  P.Value = NA_real_,
+  adj.P.Val = NA_real_
+)
+
+# Memasukkan hasil limma untuk gen yang tersedia
+indeks_gen <- match(
+  tabel_target$Nama_Gen,
+  rownames(hasil_limma)
+)
+
+gen_ditemukan <- !is.na(indeks_gen)
+
+tabel_target$logFC[gen_ditemukan] <-
+  hasil_limma$logFC[indeks_gen[gen_ditemukan]]
+
+tabel_target$AveExpr[gen_ditemukan] <-
+  hasil_limma$AveExpr[indeks_gen[gen_ditemukan]]
+
+tabel_target$P.Value[gen_ditemukan] <-
+  hasil_limma$P.Value[indeks_gen[gen_ditemukan]]
+
+tabel_target$adj.P.Val[gen_ditemukan] <-
+  hasil_limma$adj.P.Val[indeks_gen[gen_ditemukan]]
+
+# Menentukan status DEG
+tabel_target$Status_DEG <- "Tidak memenuhi kriteria DEG"
+
+tabel_target$Status_DEG[
+  !is.na(tabel_target$adj.P.Val) &
+  tabel_target$adj.P.Val < 0.05 &
+  tabel_target$logFC > 1
+] <- "Upregulated"
+
+tabel_target$Status_DEG[
+  !is.na(tabel_target$adj.P.Val) &
+  tabel_target$adj.P.Val < 0.05 &
+  tabel_target$logFC < -1
+] <- "Downregulated"
+
+# Menampilkan tabel
+print(tabel_target)
