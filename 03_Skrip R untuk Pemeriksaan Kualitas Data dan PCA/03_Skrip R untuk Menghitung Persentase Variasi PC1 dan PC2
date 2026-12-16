@@ -1,0 +1,22 @@
+
+# ==========================================
+# 3. PERSENTASE VARIASI PC1 DAN PC2
+# ==========================================
+
+# Menghitung nilai eigen
+nilai_eigen <- pca_result$sdev^2
+
+# Menghitung persentase variasi
+persen_var <- nilai_eigen /
+  sum(nilai_eigen) * 100
+
+# Mengambil persentase PC1 dan PC2
+persen_PC1 <- persen_var[1]
+persen_PC2 <- persen_var[2]
+
+# Menampilkan hasil
+cat("Persentase variasi PC1:",
+    round(persen_PC1, 3), "%\n")
+
+cat("Persentase variasi PC2:",
+    round(persen_PC2, 3), "%\n")
